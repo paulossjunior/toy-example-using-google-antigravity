@@ -5,15 +5,65 @@
  * when the application is running in mock mode.
  */
 
-import type {
-    AgenteRead,
-    ConversaRead,
-    MensagemRead,
-    OrganizacaoRead,
-    UnidadeOrganizacionalRead,
-    EditalRead,
-    ItemConhecimentoRead
-} from '@/types/api'
+// Type definitions
+interface AgenteRead {
+    id: number
+    nome: string
+    contato: string
+    papel: string
+}
+
+interface OrganizacaoRead {
+    id: number
+    nome: string
+}
+
+interface UnidadeOrganizacionalRead {
+    id: number
+    nome: string
+    telefone: string
+    organizacao_responsavel: OrganizacaoRead
+    responsavel: AgenteRead
+}
+
+interface ConversaRead {
+    id: number
+    session_id: string
+    iniciada_em: string
+    encerrada_em: string | null
+    ultima_mensagem_em: string
+    questionador: AgenteRead
+    respondente: AgenteRead
+}
+
+interface MensagemRead {
+    id: number
+    texto: string
+    payload: any
+    criada_em: string
+    conversa: ConversaRead
+    autor: AgenteRead
+    itensdeconhecimento: any[]
+}
+
+interface EditalRead {
+    id: number
+    nome: string
+    numero: string
+    status: string
+    tags: string[]
+    arquivo: any
+    metadata: any
+    setor_responsavel: UnidadeOrganizacionalRead
+}
+
+interface ItemConhecimentoRead {
+    id: number
+    nome: string
+    arquivo: any
+    metadata: any
+    setor_responsavel: UnidadeOrganizacionalRead
+}
 
 // Configuration
 const MOCK_DELAY_MS = 100 // Simulate network latency
@@ -268,7 +318,7 @@ class MockApiService {
         throw new Error(`Mock endpoint not implemented: ${url}`)
     }
 
-    async post(url: string, data: any) {
+    async post(_url: string, data: any) {
         await delay(MOCK_DELAY_MS)
 
         // Simulate creating a new resource
@@ -281,7 +331,7 @@ class MockApiService {
         return { data: newItem }
     }
 
-    async put(url: string, data: any) {
+    async put(_url: string, data: any) {
         await delay(MOCK_DELAY_MS)
 
         // Simulate updating a resource
@@ -292,7 +342,7 @@ class MockApiService {
         return this.put(url, data)
     }
 
-    async delete(url: string) {
+    async delete(_url: string) {
         await delay(MOCK_DELAY_MS)
 
         // Simulate deletion

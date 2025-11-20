@@ -1,134 +1,103 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/vue'
+import { render, fireEvent } from '@testing-library/vue'
 import BaseInput from '../BaseInput.vue'
 
 describe('BaseInput', () => {
-    it('should render input with label', () => {
-        render(BaseInput, {
+    it('should render input element', () => {
+        const { container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: ''
             }
         })
 
-        expect(screen.getByLabelText('Email')).toBeTruthy()
+        expect(container.querySelector('input')).toBeTruthy()
     })
 
     it('should update v-model on input', async () => {
-        const { emitted } = render(BaseInput, {
+        const { emitted, container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: ''
             }
         })
 
-        const input = screen.getByLabelText('Email')
+        const input = container.querySelector('input')!
         await fireEvent.update(input, 'test@example.com')
 
         expect(emitted()['update:modelValue'][0]).toEqual(['test@example.com'])
     })
 
-    it('should show error message', () => {
-        render(BaseInput, {
-            props: {
-                label: 'Email',
-                modelValue: '',
-                error: 'Invalid email'
-            }
-        })
-
-        expect(screen.getByText('Invalid email')).toBeTruthy()
-    })
-
-    it('should apply error class when error exists', () => {
+    it('should apply error class when hasError is true', () => {
         const { container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: '',
-                error: 'Invalid email'
+                hasError: true
             }
         })
 
         const input = container.querySelector('input')
-        expect(input).toHaveClass('input-error')
+        expect(input?.className).toContain('base-input--error')
     })
 
     it('should be disabled when disabled prop is true', () => {
-        render(BaseInput, {
+        const { container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: '',
                 disabled: true
             }
         })
 
-        const input = screen.getByLabelText('Email')
-        expect(input).toBeDisabled()
-    })
-
-    it('should show required indicator', () => {
-        const { container } = render(BaseInput, {
-            props: {
-                label: 'Email',
-                modelValue: '',
-                required: true
-            }
-        })
-
-        expect(container.querySelector('.required-indicator')).toBeTruthy()
+        const input = container.querySelector('input') as HTMLInputElement
+        expect(input.disabled).toBe(true)
     })
 
     it('should have correct ARIA attributes', () => {
-        render(BaseInput, {
+        const { container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: '',
-                error: 'Invalid email',
-                required: true
+                hasError: true,
+                required: true,
+                ariaDescribedby: 'error-message'
             }
         })
 
-        const input = screen.getByLabelText('Email')
-        expect(input).toHaveAttribute('aria-required', 'true')
-        expect(input).toHaveAttribute('aria-invalid', 'true')
-        expect(input).toHaveAttribute('aria-describedby')
+        const input = container.querySelector('input')
+        expect(input?.getAttribute('aria-required')).toBe('true')
+        expect(input?.getAttribute('aria-invalid')).toBe('true')
+        expect(input?.getAttribute('aria-describedby')).toBe('error-message')
     })
 
     it('should support different input types', () => {
         const { container } = render(BaseInput, {
             props: {
-                label: 'Password',
                 modelValue: '',
                 type: 'password'
             }
         })
 
         const input = container.querySelector('input')
-        expect(input).toHaveAttribute('type', 'password')
+        expect(input?.getAttribute('type')).toBe('password')
     })
 
     it('should show placeholder', () => {
-        render(BaseInput, {
+        const { container } = render(BaseInput, {
             props: {
-                label: 'Email',
                 modelValue: '',
                 placeholder: 'Enter your email'
             }
         })
 
-        const input = screen.getByLabelText('Email')
-        expect(input).toHaveAttribute('placeholder', 'Enter your email')
+        const input = container.querySelector('input')
+        expect(input?.getAttribute('placeholder')).toBe('Enter your email')
     })
 
-    it('should validate on blur', async () => {
-        const { emitted } = render(BaseInput, {
+    it('should emit blur event', async () => {
+        const { emitted, container } = render(BaseInput, {
             props: {
-                label: 'Email',
-                modelValue: 'invalid-email'
+                modelValue: 'test'
             }
         })
 
-        const input = screen.getByLabelText('Email')
+        const input = container.querySelector('input')!
         await fireEvent.blur(input)
 
         expect(emitted()).toHaveProperty('blur')

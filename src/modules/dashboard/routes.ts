@@ -7,7 +7,25 @@ const routes: RouteRecordRaw[] = [
         component: () => import('./components/DashboardView.vue'),
         meta: {
             title: 'Dashboard',
-            requiresAuth: false // Set to true when auth is implemented
+            requiresAuth: false
+        }
+    },
+    {
+        path: '/performance',
+        name: 'performance',
+        component: () => import('./components/DashboardView.vue'),
+        meta: {
+            title: 'Performance Dashboard',
+            requiresAuth: false
+        }
+    },
+    {
+        path: '/dashboard-new',
+        name: 'dashboard-new',
+        component: () => import('./components/DashboardView.vue'),
+        meta: {
+            title: 'New Performance Dashboard',
+            requiresAuth: false
         }
     }
 ]

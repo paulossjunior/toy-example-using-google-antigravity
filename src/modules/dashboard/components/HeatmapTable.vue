@@ -15,7 +15,7 @@
             <td 
               v-for="category in categoryKeys" 
               :key="category"
-              :class="['heat-cell', getHeatClass(row[category])]"
+              :class="['heat-cell', getHeatClass(row[category] as number)]"
             >
               {{ row[category] }}
             </td>

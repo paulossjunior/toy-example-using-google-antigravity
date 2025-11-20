@@ -10,7 +10,8 @@ describe('BaseButton', () => {
             }
         })
 
-        expect(screen.getByRole('button')).toHaveTextContent('Click me')
+        const button = screen.getByRole('button')
+        expect(button.textContent).toContain('Click me')
     })
 
     it('should emit click event', async () => {
@@ -36,8 +37,8 @@ describe('BaseButton', () => {
             }
         })
 
-        const button = screen.getByRole('button')
-        expect(button).toBeDisabled()
+        const button = screen.getByRole('button') as HTMLButtonElement
+        expect(button.disabled).toBe(true)
     })
 
     it('should not emit click when disabled', async () => {
@@ -67,7 +68,7 @@ describe('BaseButton', () => {
         })
 
         const button = container.querySelector('button')
-        expect(button).toHaveClass('btn-primary')
+        expect(button?.className).toContain('btn-primary')
     })
 
     it('should apply size classes', () => {
@@ -81,7 +82,7 @@ describe('BaseButton', () => {
         })
 
         const button = container.querySelector('button')
-        expect(button).toHaveClass('btn-large')
+        expect(button?.className).toContain('btn-large')
     })
 
     it('should show loading state', () => {
@@ -94,9 +95,9 @@ describe('BaseButton', () => {
             }
         })
 
-        const button = screen.getByRole('button')
-        expect(button).toBeDisabled()
-        expect(button).toHaveAttribute('aria-busy', 'true')
+        const button = screen.getByRole('button') as HTMLButtonElement
+        expect(button.disabled).toBe(true)
+        expect(button.getAttribute('aria-busy')).toBe('true')
     })
 
     it('should have correct ARIA attributes', () => {
@@ -110,7 +111,7 @@ describe('BaseButton', () => {
         })
 
         const button = screen.getByRole('button')
-        expect(button).toHaveAttribute('aria-label', 'Submit form')
+        expect(button.getAttribute('aria-label')).toBe('Submit form')
     })
 
     it('should support keyboard navigation', async () => {
