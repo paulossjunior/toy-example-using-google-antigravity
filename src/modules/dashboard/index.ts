@@ -1,0 +1,6 @@
+export { default as DashboardView } from './components/DashboardView.vue'
+export { default as KpiCard } from './components/KpiCard.vue'
+export * from './composables/useDashboardData'
+export * from './stores/dashboard.store'
+export * from './types/dashboard.types'
+export { default as routes } from './routes'

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel Gerencial do Agentes - Sistema CRUD">
+  <title>Painel Agentes - CRUD</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- App Bar -->
+  <header class="app-bar">
+    <button class="menu-button" id="menuButton" aria-label="Menu">
+      <span class="material-icons">menu</span>
+    </button>
+    <h1 class="app-bar-title">Painel Agentes</h1>
+    <button class="btn-icon" id="userButton" aria-label="Usuário">
+      <span class="material-icons">account_circle</span>
+    </button>
+  </header>
+
+  <!-- Navigation Drawer -->
+  <nav class="nav-drawer" id="navDrawer">
+    <ul class="nav-list">
+      <li class="nav-item active" data-entity="dashboard">
+        <span class="material-icons nav-icon">dashboard</span>
+        <span>Dashboard</span>
+      </li>
+      <li class="nav-item" data-entity="agente">
+        <span class="material-icons nav-icon">person</span>
+        <span>Agentes</span>
+      </li>
+      <li class="nav-item" data-entity="artificial">
+        <span class="material-icons nav-icon">smart_toy</span>
+        <span>Agentes Artificiais</span>
+      </li>
+      <li class="nav-item" data-entity="humano">
+        <span class="material-icons nav-icon">people</span>
+        <span>Agentes Humanos</span>
+      </li>
+      <li class="nav-item" data-entity="responsavel">
+        <span class="material-icons nav-icon">supervisor_account</span>
+        <span>Responsáveis</span>
+      </li>
+      <li class="nav-item" data-entity="organizacao">
+        <span class="material-icons nav-icon">business</span>
+        <span>Organizações</span>
+      </li>
+      <li class="nav-item" data-entity="unidadeorganizacional">
+        <span class="material-icons nav-icon">corporate_fare</span>
+        <span>Unidades Organizacionais</span>
+      </li>
+      <li class="nav-item" data-entity="itemconhecimento">
+        <span class="material-icons nav-icon">library_books</span>
+        <span>Itens de Conhecimento</span>
+      </li>
+      <li class="nav-item" data-entity="conversa">
+        <span class="material-icons nav-icon">chat</span>
+        <span>Conversas</span>
+      </li>
+      <li class="nav-item" data-entity="mensagem">
+        <span class="material-icons nav-icon">message</span>
+        <span>Mensagens</span>
+      </li>
+      <li class="nav-item" data-entity="edital">
+        <span class="material-icons nav-icon">description</span>
+        <span>Editais</span>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="view">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Bem-vindo ao Painel Agentes</h2>
+        </div>
+        <p>Selecione uma entidade no menu lateral para começar a gerenciar os dados.</p>
+
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px;">
+          <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h3 style="margin: 0 0 8px 0;">Agentes</h3>
+            <p style="font-size: 2rem; font-weight: 500; margin: 0;" id="countAgentes">-</p>
+          </div>
+          <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+            <h3 style="margin: 0 0 8px 0;">Organizações</h3>
+            <p style="font-size: 2rem; font-weight: 500; margin: 0;" id="countOrganizacoes">-</p>
+          </div>
+          <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+            <h3 style="margin: 0 0 8px 0;">Conversas</h3>
+            <p style="font-size: 2rem; font-weight: 500; margin: 0;" id="countConversas">-</p>
+          </div>
+          <div class="card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white;">
+            <h3 style="margin: 0 0 8px 0;">Editais</h3>
+            <p style="font-size: 2rem; font-weight: 500; margin: 0;" id="countEditais">-</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entity List View -->
+    <div id="entityView" class="view hidden">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="entityTitle">Entidades</h2>
+          <div class="card-actions">
+            <button class="btn btn-contained" id="createButton">
+              <span class="material-icons">add</span>
+              Novo
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <div class="search-input-wrapper">
+            <span class="material-icons search-icon">search</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar...">
+          </div>
+          <select class="form-select" id="pageSizeSelect" style="width: auto;">
+            <option value="10">10 por página</option>
+            <option value="25" selected>25 por página</option>
+            <option value="50">50 por página</option>
+            <option value="100">100 por página</option>
+          </select>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-container">
+          <table class="data-table" id="dataTable">
+            <thead id="tableHead">
+              <!-- Dynamic headers -->
+            </thead>
+            <tbody id="tableBody">
+              <!-- Dynamic rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+          <!-- Dynamic pagination buttons -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating Action Button -->
+  <button class="fab hidden" id="fab" aria-label="Adicionar">
+    <span class="material-icons">add</span>
+  </button>
+
+  <!-- Modal for Create/Edit -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Novo Item</h3>
+        <button class="modal-close" id="modalClose">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="entityForm">
+          <!-- Dynamic form fields -->
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-text" id="cancelButton">Cancelar</button>
+        <button type="submit" form="entityForm" class="btn btn-contained" id="saveButton">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay active" id="loginModal">
+    <div class="modal" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Login</h3>
+      </div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="form-group">
+            <label class="form-label" for="username">Usuário</label>
+            <input type="text" class="form-input" id="username" name="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Senha</label>
+            <input type="password" class="form-input" id="password" name="password" required>
+          </div>
+          <div id="loginError" class="form-error hidden"></div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" form="loginForm" class="btn btn-contained" style="width: 100%;">
+          Entrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Snackbar for notifications -->
+  <div class="snackbar" id="snackbar">
+    <span id="snackbarMessage"></span>
+  </div>
+
+  <!-- Mock Data (for development/testing) -->
+  <script src="mock-data.js"></script>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
